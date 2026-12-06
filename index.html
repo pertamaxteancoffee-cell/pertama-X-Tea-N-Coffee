@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#153d2b">
+  <link rel="icon" type="image/webp" href="assets/logo-pertama-x.webp">
   <meta name="description" content="Pertama-X Tea n Coffee — pilihan teh dan kopi kekinian dengan harga terjangkau di Tangerang.">
   <title>Pertama-X Tea n Coffee | Fresh Every Day</title>
   <style>
@@ -18,7 +19,20 @@
     header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(21,61,43,.08)}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--green);letter-spacing:-.5px}
-    .brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.3rem;border:2px solid var(--gold)}
+    .brand-logo{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fffaf0}
+    .brand small{display:block;font-size:.66rem;font-weight:700;letter-spacing:2px;color:#9a6b24;margin-top:-4px}
+    .category-label{display:inline-flex;align-items:center;background:#e8efe5;color:var(--green);font-size:.72rem;font-weight:900;letter-spacing:.7px;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:9px}
+    .size-prices{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
+    .size-price{background:#fff8e9;border:1px solid #f1e2c4;border-radius:10px;padding:7px 10px;color:#74501c;font-size:.82rem;font-weight:800}
+    .size-price small{font-size:.68rem;color:#88775d;margin-right:4px}
+    .product-bottom{align-items:center}
+    .product-actions{display:flex;gap:7px;flex-wrap:wrap}
+    .order-small{padding:9px 12px}
+    .menu-categories{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:-10px 0 30px}
+    .menu-categories a{padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #e5e9df;color:var(--green);font-size:.82rem;font-weight:800}
+    .menu-categories a:hover{background:var(--green);color:#fff}
+    .footer-logo{width:52px;height:52px;object-fit:contain;background:#fffaf0;border-radius:50%;margin-bottom:8px}
+    .order-price-note{font-size:.82rem;color:var(--muted);margin-top:-5px;margin-bottom:12px}
     .brand small{display:block;font-size:.66rem;font-weight:700;letter-spacing:2px;color:#9a6b24;margin-top:-4px}
     .navlinks{display:flex;align-items:center;gap:28px;font-weight:700;font-size:.93rem}
     .navlinks a:hover{color:#b87818}
@@ -117,7 +131,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Pertama-X beranda">
-        <span class="brand-mark">PX</span>
+        <img class="brand-logo" src="assets/logo-pertama-x.webp" alt="Logo Pertama-X Tea n Coffee">
         <span>Pertama-X <small>TEA N COFFEE</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -139,7 +153,7 @@
           <div class="hero-note"><span class="note-icon">🌿</span><span>Teman santai, teman cerita, teman setiap hari.</span></div>
         </div>
         <div class="hero-photo-wrap">
-          <img class="hero-photo" src="assets/Creamy%20Milk%20Tea.webp" alt="Creamy Milk Tea Pertama-X">
+          <img class="hero-photo" src="assets/es-kopi-susu-gula-aren.webp" alt="Es Kopi Susu Gula Aren Pertama-X">
           <div class="floating-tag">Your daily refreshment<small>Dibuat untuk menemani harimu</small></div>
         </div>
       </div>
@@ -167,37 +181,16 @@
 
     <section class="products" id="products">
       <div class="container">
-        <div class="section-head"><span class="section-kicker">Menu favorit</span><h2>Choose your refreshment.</h2><p>Pilih rasa yang kamu suka, lalu pesan langsung lewat WhatsApp.</p></div>
-        <div class="product-grid">
-          <article class="product-card">
-            <div class="product-image"><img src="assets/Creamy%20Milk%20Tea.webp" alt="Creamy Milk Tea" loading="lazy"></div>
-            <div class="product-info"><h3>Creamy Milk Tea</h3><p>Teh susu creamy dengan rasa lembut untuk teman santai.</p><div class="product-bottom"><span class="price">Rp 10.000</span><button class="order-small" data-product="Creamy Milk Tea">Pesan +</button></div></div>
-          </article>
-          <article class="product-card">
-            <div class="product-image"><img src="assets/Jasmine%20Tea.webp" alt="Jasmine Tea" loading="lazy"></div>
-            <div class="product-info"><h3>Jasmine Tea</h3><p>Teh melati dengan aroma harum dan rasa menyegarkan.</p><div class="product-bottom"><span class="price">Rp 6.000</span><button class="order-small" data-product="Jasmine Tea">Pesan +</button></div></div>
-          </article>
-          <article class="product-card">
-            <div class="product-image"><img src="assets/Ice%20Black%20tea.webp" alt="Ice Black Tea" loading="lazy"></div>
-            <div class="product-info"><h3>Ice Black Tea</h3><p>Teh hitam dingin dengan karakter rasa teh yang khas.</p><div class="product-bottom"><span class="price">Rp 6.000</span><button class="order-small" data-product="Ice Black Tea">Pesan +</button></div></div>
-          </article>
-          <article class="product-card">
-            <div class="product-image"><img src="assets/Lychee%20tea.webp" alt="Lychee Tea" loading="lazy"></div>
-            <div class="product-info"><h3>Lychee Tea</h3><p>Perpaduan teh segar dengan sentuhan rasa leci.</p><div class="product-bottom"><span class="price">Rp 8.000</span><button class="order-small" data-product="Lychee Tea">Pesan +</button></div></div>
-          </article>
-          <article class="product-card">
-            <div class="product-image"><img src="assets/lemon%20tea.webp" alt="Lemon Tea" loading="lazy"></div>
-            <div class="product-info"><h3>Lemon Tea</h3><p>Teh dengan sentuhan lemon yang segar dan citrus.</p><div class="product-bottom"><span class="price">Rp 8.000</span><button class="order-small" data-product="Lemon Tea">Pesan +</button></div></div>
-          </article>
-          <article class="product-card" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:#fffaf0">
-            <div><div style="font-size:3rem">☕</div><h3 style="color:var(--green);font-size:1.3rem;margin:12px 0">Punya rasa favorit?</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:18px">Hubungi kami untuk menanyakan varian teh dan kopi lainnya.</p><a class="btn btn-dark" href="#order">Tanya Menu ↗</a></div>
-          </article>
-        </div>
-        <p class="menu-note">Catatan: harga di atas adalah contoh sementara karena daftar harga resmi belum disertakan. Silakan sesuaikan dengan harga asli sebelum website dipublikasikan.</p>
+        <div class="section-head"><span class="section-kicker">Menu lengkap Pertama-X</span><h2>Choose your refreshment.</h2><p>Temukan minuman favoritmu dari enam kategori. Harga tercantum sesuai ukuran M dan L pada daftar menu.</p></div>
+        <nav class="menu-categories" aria-label="Kategori menu">
+          <a href="#coffee">Coffee</a><a href="#tea">Tea Series</a><a href="#susu">Susu Series</a><a href="#cheese">Cheese Series</a><a href="#chocolate">Chocolate Series</a><a href="#fruit">Fruit Series</a>
+        </nav>
+        <div id="productCatalog"></div>
+        <p class="menu-note">Harga dalam Rupiah. Ketersediaan produk dapat dikonfirmasi saat pemesanan.</p>
       </div>
     </section>
 
-    <section class="order-section" id="order">
+        <section class="order-section" id="order">
       <div class="container">
         <div class="section-head"><span class="section-kicker" style="color:#f2c16f">Order now</span><h2>Pesan minuman favoritmu.</h2><p>Isi detail pesanan, lalu lanjutkan melalui WhatsApp kami.</p></div>
         <div class="order-grid">
@@ -212,7 +205,7 @@
             <div class="form-grid">
               <div class="field"><label for="customerName">Nama pemesan</label><input id="customerName" name="customerName" placeholder="Nama kamu" required></div>
               <div class="field"><label for="customerPhone">Nomor HP (opsional)</label><input id="customerPhone" name="customerPhone" type="tel" placeholder="08xxxxxxxxxx"></div>
-              <div class="field full"><label for="product">Pilih produk</label><select id="product" name="product" required><option value="">-- Pilih minuman --</option><option>Creamy Milk Tea</option><option>Jasmine Tea</option><option>Ice Black Tea</option><option>Lychee Tea</option><option>Lemon Tea</option><option>Menu lainnya (tanyakan via WhatsApp)</option></select></div>
+              <div class="field full"><label for="product">Pilih produk</label><select id="product" name="product" required><option value="">-- Pilih minuman dan ukuran --</option></select><div class="order-price-note" id="selectedPrice">Pilih produk untuk melihat harga satuan.</div></div>
               <div class="field"><label for="quantity">Jumlah</label><input id="quantity" name="quantity" type="number" min="1" max="100" value="1" required></div>
               <div class="field"><label for="pickup">Pengambilan</label><select id="pickup" name="pickup"><option>Ambil di lokasi</option><option>Tanyakan opsi pengantaran</option></select></div>
               <div class="field full"><label for="notes">Catatan pesanan (opsional)</label><textarea id="notes" name="notes" placeholder="Contoh: sedikit es, gula normal, dll."></textarea></div>
@@ -237,7 +230,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><div class="footer-brand">Pertama-X Tea n Coffee ☕</div><p>Rasa nikmat, harga bersahabat.</p></div>
+      <div><img class="footer-logo" src="assets/logo-pertama-x.webp" alt="Logo Pertama-X"><div class="footer-brand">Pertama-X Tea n Coffee</div><p>Rasa nikmat, harga bersahabat.</p></div>
       <p>© <span id="year"></span> Pertama-X Tea n Coffee. All rights reserved.</p>
       <div class="social"><a href="https://wa.me/6289621662747" target="_blank" rel="noopener">WhatsApp ↗</a><a href="#home">Kembali ke atas ↑</a></div>
     </div>
@@ -246,6 +239,96 @@
 
   <script>
     const phoneNumber = "6289621662747";
+    const menu = [
+      {category:"Coffee",id:"coffee",items:[
+        {name:"Es Kopi Susu Gula Aren",price:12000,image:"assets/es-kopi-susu-gula-aren.webp",desc:"Perpaduan espresso, susu, dan gula aren dengan rasa creamy."},
+        {name:"Kopi Tubruk Gula Aren",price:10000,desc:"Kopi tubruk dengan sentuhan manis gula aren."},
+        {name:"Kopi Tubruk Tanpa Gula",price:10000,desc:"Kopi tubruk dengan cita rasa kopi yang autentik."}
+      ]},
+      {category:"Tea Series",id:"tea",items:[
+        {name:"Ice Black Tea",prices:{M:5000,L:9000},image:"assets/ice-black-tea.webp",desc:"Teh hitam dingin dengan karakter rasa teh yang khas."},
+        {name:"Ice Jasmine Tea",prices:{M:5000,L:9000},image:"assets/jasmine-tea.webp",desc:"Teh melati dengan aroma harum dan rasa menyegarkan."},
+        {name:"Lychee Tea",prices:{M:8000,L:10000},image:"assets/lychee-tea.webp",desc:"Perpaduan teh segar dengan sentuhan rasa leci."},
+        {name:"Lemon Tea",prices:{M:8000,L:10000},image:"assets/lemon-tea.webp",desc:"Teh dengan sentuhan lemon yang segar dan citrus."}
+      ]},
+      {category:"Susu Series",id:"susu",items:[
+        {name:"Creamy Milk Tea",prices:{M:8000,L:10000},image:"assets/creamy-milk-tea.webp",desc:"Teh susu creamy dengan rasa lembut untuk teman santai."},
+        {name:"Thai Tea",prices:{M:8000,L:10000},image:"assets/thai-tea.webp",desc:"Teh khas Thailand dengan rasa manis dan creamy."},
+        {name:"Brown Sugar Milk Tea",prices:{M:14000,L:18000},image:"assets/brown-sugar-milk-tea.webp",desc:"Milk tea creamy dengan perpaduan brown sugar."},
+        {name:"Matcha Strawberry",prices:{M:15000,L:22000},image:"assets/matcha-strawberry.webp",desc:"Perpaduan matcha dan strawberry yang creamy."},
+        {name:"Ice Matcha",prices:{M:9000,L:12000},image:"assets/ice-matcha.webp",desc:"Minuman matcha dingin dengan cita rasa khas."}
+      ]},
+      {category:"Cheese Series",id:"cheese",items:[
+        {name:"Cheese Matcha",prices:{M:15000,L:19000},image:"assets/cheese-matcha.webp",desc:"Matcha dengan topping cheese cream yang lembut."},
+        {name:"Cheese Taro",prices:{M:15000,L:22000},image:"assets/cheese-taro.webp",desc:"Taro creamy dengan lapisan cheese cream."},
+        {name:"Cheese Red Velvet",prices:{M:15000,L:22000},image:"assets/cheese-red-velvet.webp",desc:"Red velvet lembut dengan topping cheese cream."}
+      ]},
+      {category:"Chocolate Series",id:"chocolate",items:[
+        {name:"Pure Chocolate",prices:{M:12000,L:16000},image:"assets/pure-chocolate.webp",desc:"Cokelat dengan rasa rich dan nikmat."},
+        {name:"Chocolate Tea",prices:{M:10000,L:14000},image:"assets/chocolate-tea.webp",desc:"Kombinasi rasa cokelat dan teh yang unik."}
+      ]},
+      {category:"Fruit Series",id:"fruit",items:[
+        {name:"Lemon Strawberry",prices:{M:9000,L:12000},image:"assets/lemon-strawberry.webp",desc:"Kesegaran lemon dan strawberry dalam satu minuman."}
+      ]}
+    ];
+    const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+    const catalog = document.getElementById("productCatalog");
+    const productSelect = document.getElementById("product");
+    const selectedPrice = document.getElementById("selectedPrice");
+    let selectedItem = null;
+    menu.forEach(group => {
+      const section = document.createElement("section");
+      section.id = group.id;
+      section.style.cssText = "padding:24px 0 12px;background:transparent";
+      section.innerHTML = `<div class="section-head" style="margin-bottom:20px"><span class="section-kicker">Pertama-X menu</span><h2 style="font-size:1.8rem;margin:5px 0">${group.category}</h2></div><div class="product-grid"></div>`;
+      const grid = section.querySelector(".product-grid");
+      group.items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        const image = item.image ? `<div class="product-image"><img src="${item.image}" alt="${item.name}" loading="lazy"></div>` : `<div class="product-image" style="font-size:4rem;color:#245a3c;background:#fffaf0">☕</div>`;
+        const priceHTML = item.prices ? `<div class="size-prices"><span class="size-price"><small>M</small>${rupiah(item.prices.M)}</span><span class="size-price"><small>L</small>${rupiah(item.prices.L)}</span></div>` : `<div class="size-prices"><span class="size-price">${rupiah(item.price)}</span></div>`;
+        const buttons = item.prices ? `<div class="product-actions"><button class="order-small" data-order="${item.name}" data-size="M">Pesan M</button><button class="order-small" data-order="${item.name}" data-size="L">Pesan L</button></div>` : `<div class="product-actions"><button class="order-small" data-order="${item.name}" data-size="">Pesan +</button></div>`;
+        card.innerHTML = `${image}<div class="product-info"><span class="category-label">${group.category}</span><h3>${item.name}</h3><p>${item.desc}</p>${priceHTML}<div class="product-bottom">${buttons}</div></div>`;
+        grid.appendChild(card);
+      });
+      catalog.appendChild(section);
+    });
+    // Build all order choices using the official menu prices.
+    menu.forEach(group => group.items.forEach(item => {
+      if (item.prices) Object.entries(item.prices).forEach(([size,price]) => {
+        const option = document.createElement("option");
+        option.value = `${item.name}|${size}`;
+        option.textContent = `${item.name} — ${size} — ${rupiah(price)}`;
+        option.dataset.price = price;
+        productSelect.appendChild(option);
+      });
+      else {
+        const option = document.createElement("option");
+        option.value = `${item.name}|`;
+        option.textContent = `${item.name} — ${rupiah(item.price)}`;
+        option.dataset.price = item.price;
+        productSelect.appendChild(option);
+      }
+    }));
+    function chooseProduct(name,size="") {
+      const value = `${name}|${size}`;
+      productSelect.value = value;
+      const option = productSelect.selectedOptions[0];
+      if (option) {
+        selectedItem = {name,size,price:Number(option.dataset.price)};
+        selectedPrice.textContent = `Harga satuan: ${rupiah(selectedItem.price)}`;
+      }
+      document.getElementById("order").scrollIntoView({behavior:"smooth"});
+      document.getElementById("customerName").focus({preventScroll:true});
+    }
+    document.querySelectorAll("[data-order]").forEach(button => button.addEventListener("click", () => chooseProduct(button.dataset.order,button.dataset.size)));
+    productSelect.addEventListener("change", () => {
+      const option = productSelect.selectedOptions[0];
+      if (!option || !option.value) { selectedItem=null; selectedPrice.textContent="Pilih produk untuk melihat harga satuan."; return; }
+      const [name,size] = option.value.split("|");
+      selectedItem={name,size,price:Number(option.dataset.price)};
+      selectedPrice.textContent=`Harga satuan: ${rupiah(selectedItem.price)}`;
+    });
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
     menuToggle.addEventListener("click", () => {
@@ -254,37 +337,28 @@
       menuToggle.textContent = isOpen ? "×" : "☰";
     });
     navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
+      navLinks.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.textContent = "☰";
     }));
-    document.querySelectorAll("[data-product]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.getElementById("product").value = button.dataset.product;
-        document.getElementById("order").scrollIntoView({behavior:"smooth"});
-        document.getElementById("customerName").focus({preventScroll:true});
-      });
-    });
     document.getElementById("orderForm").addEventListener("submit", event => {
       event.preventDefault();
       const name = document.getElementById("customerName").value.trim();
       const customerPhone = document.getElementById("customerPhone").value.trim();
-      const product = document.getElementById("product").value;
-      const quantity = document.getElementById("quantity").value;
+      const quantity = Number(document.getElementById("quantity").value);
       const pickup = document.getElementById("pickup").value;
       const notes = document.getElementById("notes").value.trim();
-      if (!name || !product || Number(quantity) < 1) return;
+      if (!name || !selectedItem || quantity < 1) { alert("Lengkapi nama, produk, ukuran, dan jumlah pesanan."); return; }
+      const total = selectedItem.price * quantity;
       const message = [
-        "Halo Pertama-X Tea n Coffee! Saya ingin memesan:",
-        "",
+        "Halo Pertama-X Tea n Coffee! Saya ingin memesan:", "",
         "Nama: " + name,
         customerPhone ? "Nomor HP: " + customerPhone : "",
-        "Produk: " + product,
+        "Produk: " + selectedItem.name + (selectedItem.size ? " (Ukuran " + selectedItem.size + ")" : ""),
+        "Harga satuan: " + rupiah(selectedItem.price),
         "Jumlah: " + quantity,
+        "Estimasi total: " + rupiah(total),
         "Pengambilan: " + pickup,
-        notes ? "Catatan: " + notes : "",
-        "",
-        "Mohon konfirmasi ketersediaan dan total harganya. Terima kasih!"
+        notes ? "Catatan: " + notes : "", "",
+        "Mohon konfirmasi ketersediaan pesanan. Terima kasih!"
       ].filter(Boolean).join("\n");
       window.open("https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener");
     });
