@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153d2b">
+  <meta name="description" content="Pertama-X Tea n Coffee — pilihan teh dan kopi kekinian dengan harga terjangkau di Tangerang.">
+  <title>Pertama-X Tea n Coffee | Fresh Every Day</title>
+  <style>
+    :root{--green:#153d2b;--green2:#245a3c;--gold:#e6a23c;--cream:#fffaf0;--ink:#1e2922;--muted:#69736b;--white:#fff;--line:#e8e6dc;--shadow:0 16px 45px rgba(24,55,37,.10)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fffdf8;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{width:min(1120px,92%);margin:auto}
+    .topbar{background:var(--green);color:#fff;padding:8px 0;font-size:.82rem;text-align:center;letter-spacing:.3px}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(21,61,43,.08)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--green);letter-spacing:-.5px}
+    .brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.3rem;border:2px solid var(--gold)}
+    .brand small{display:block;font-size:.66rem;font-weight:700;letter-spacing:2px;color:#9a6b24;margin-top:-4px}
+    .navlinks{display:flex;align-items:center;gap:28px;font-weight:700;font-size:.93rem}
+    .navlinks a:hover{color:#b87818}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 21px;font-weight:800;cursor:pointer;transition:.22s ease;font-size:.92rem}
+    .btn-primary{background:var(--gold);color:#201a0d;box-shadow:0 8px 22px rgba(230,162,60,.22)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(230,162,60,.32)}
+    .btn-dark{background:var(--green);color:white}
+    .btn-dark:hover{background:var(--green2);transform:translateY(-2px)}
+    .menu-toggle{display:none;background:none;border:0;font-size:1.7rem;color:var(--green);cursor:pointer}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(230,162,60,.2),transparent 28%),linear-gradient(135deg,#fffaf0 0%,#f3f5e9 100%);padding:82px 0 76px}
+    .hero:before{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(21,61,43,.09);border-radius:50%;right:-100px;bottom:-190px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green2);background:#e8efe5;border-radius:999px;padding:8px 13px;font-size:.78rem;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+    h1{font-size:clamp(2.7rem,5.5vw,5rem);line-height:1.03;letter-spacing:-3px;color:var(--green);margin:22px 0}
+    h1 span{color:#c6811f}
+    .hero p{max-width:530px;color:#59645b;font-size:1.08rem}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-size:.9rem}
+    .note-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line)}
+    .hero-photo-wrap{position:relative;padding:24px}
+    .hero-photo{width:100%;max-height:510px;object-fit:contain;filter:drop-shadow(0 25px 30px rgba(80,54,19,.16));border-radius:24px}
+    .floating-tag{position:absolute;left:0;bottom:56px;background:#fff;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow);font-weight:800;color:var(--green);transform:rotate(-4deg)}
+    .floating-tag small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 38px}
+    .section-kicker{color:#b87818;text-transform:uppercase;letter-spacing:2px;font-weight:900;font-size:.76rem}
+    h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.12;letter-spacing:-1.5px;color:var(--green);margin:10px 0 13px}
+    .section-head p{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+    .about-card{background:var(--green);color:white;padding:34px;border-radius:28px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-card:after{content:"☕";position:absolute;font-size:10rem;right:-8px;bottom:-40px;opacity:.12}
+    .about-card .big{font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1}
+    .about-card p{color:#e2e9df;max-width:280px;margin-top:12px}
+    .about-copy h2{margin-top:0}
+    .about-copy p{color:var(--muted);margin:13px 0}
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+    .value{background:#f4f5ed;border-radius:15px;padding:15px;font-size:.85rem;font-weight:800;color:var(--green)}
+    .value span{display:block;font-size:1.35rem;margin-bottom:5px}
+    .products{background:#f7f7ef}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product-card{background:#fff;border:1px solid #eeeee5;border-radius:23px;overflow:hidden;transition:.25s ease;box-shadow:0 8px 22px rgba(25,50,30,.035)}
+    .product-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .product-image{height:270px;background:#fff;display:grid;place-items:center;padding:16px;overflow:hidden}
+    .product-image img{height:100%;width:100%;object-fit:contain;transition:transform .35s ease}
+    .product-card:hover .product-image img{transform:scale(1.04)}
+    .product-info{padding:21px}
+    .product-info h3{color:var(--green);font-size:1.15rem}
+    .product-info p{color:var(--muted);font-size:.9rem;min-height:45px;margin:7px 0 17px}
+    .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .price{font-size:1.15rem;font-weight:900;color:#b87818}
+    .order-small{border:0;border-radius:999px;background:#e8efe5;color:var(--green);font-weight:900;padding:10px 13px;cursor:pointer}
+    .order-small:hover{background:var(--green);color:white}
+    .menu-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:24px}
+    .order-section{background:linear-gradient(130deg,#153d2b,#245a3c);color:white}
+    .order-section h2{color:white}
+    .order-section .section-head p{color:#d9e5d8}
+    .order-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+    .order-info{padding:25px 8px}
+    .order-info h3{font-size:1.4rem;margin-bottom:10px}
+    .order-info p{color:#d9e5d8;margin-bottom:22px}
+    .contact-line{display:flex;align-items:flex-start;gap:12px;margin:17px 0;color:#f5f7f0}
+    .contact-line span{font-size:1.25rem}
+    .order-form{background:#fff;color:var(--ink);padding:28px;border-radius:24px;box-shadow:0 20px 45px rgba(0,0,0,.15)}
+    .order-form h3{font-size:1.4rem;color:var(--green);margin-bottom:5px}
+    .order-form>p{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .field.full{grid-column:1/-1}
+    label{font-size:.83rem;font-weight:800;color:#37443a}
+    input,select,textarea{width:100%;border:1px solid #dfe4da;background:#fffdf8;padding:12px 13px;border-radius:11px;font:inherit;font-size:.92rem;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#67936e;box-shadow:0 0 0 3px rgba(36,90,60,.1)}
+    textarea{min-height:86px;resize:vertical}
+    .form-submit{width:100%;margin-top:5px}
+    .fineprint{font-size:.75rem;color:#7b847c;text-align:center;margin-top:12px}
+    .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .location-box{border-radius:22px;background:#f4f5ed;padding:30px}
+    .location-box h3{color:var(--green);font-size:1.35rem;margin-bottom:10px}
+    .location-box p{color:var(--muted);margin:9px 0}
+    .map-placeholder{background:linear-gradient(135deg,#e7ebdd,#f8ecd4);border-radius:22px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
+    .map-placeholder .pin{font-size:3rem}
+    footer{background:#102d20;color:#e8eee6;padding:32px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-brand{font-weight:900;font-size:1.1rem}
+    footer p{font-size:.82rem;color:#bfcdbf}
+    .social{display:flex;gap:10px}
+    .social a{border:1px solid #42634e;border-radius:999px;padding:9px 14px;font-size:.85rem;font-weight:700}
+    .social a:hover{background:#254d35}
+    .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:40;background:#20b85a;color:white;border-radius:999px;padding:14px 18px;box-shadow:0 12px 28px rgba(0,0,0,.18);font-weight:900;display:flex;gap:9px;align-items:center}
+    .whatsapp-float:hover{transform:translateY(-3px)}
+    @media(max-width:850px){.navlinks{gap:15px}.navlinks .btn{padding:10px 14px}.hero-grid{gap:20px}.about-grid,.order-grid,.location-grid{grid-template-columns:1fr}.about-card{min-height:240px}.product-grid{grid-template-columns:repeat(2,1fr)}.product-image{height:240px}}
+    @media(max-width:620px){.topbar{font-size:.72rem}.nav{height:68px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fffdf8;padding:18px 5% 24px;box-shadow:0 15px 20px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;gap:17px}.navlinks.open{display:flex}.navlinks .btn{text-align:center}.hero{padding:52px 0 42px}.hero-grid{grid-template-columns:1fr}.hero-photo-wrap{max-width:440px;margin:auto;padding:8px 20px 25px}.hero-photo{max-height:350px}.floating-tag{bottom:30px;left:4px;font-size:.85rem}h1{letter-spacing:-1.7px;margin:18px 0}.hero p{font-size:1rem}section{padding:60px 0}.about-grid{gap:28px}.values{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:1fr 1fr;gap:12px}.product-image{height:180px;padding:9px}.product-info{padding:14px}.product-info h3{font-size:1rem}.product-info p{font-size:.8rem;min-height:55px}.product-bottom{align-items:flex-start;flex-direction:column}.order-small{width:100%}.form-grid{grid-template-columns:1fr;gap:0}.field.full{grid-column:auto}.order-form{padding:21px}.whatsapp-float{right:12px;bottom:12px;padding:12px 15px;font-size:.85rem}.footer-inner{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="topbar">☕ Temukan teman terbaik untuk harimu — Pertama-X Tea n Coffee</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Pertama-X beranda">
+        <span class="brand-mark">PX</span>
+        <span>Pertama-X <small>TEA N COFFEE</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">Tentang Kami</a><a href="#products">Product</a><a href="#location">Lokasi</a>
+        <a class="btn btn-primary" href="#order">Order Now ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ Fresh • Flavorful • Affordable</span>
+          <h1>Rasa yang bikin hari jadi <span>lebih seru.</span></h1>
+          <p>Nikmati pilihan teh dan kopi kekinian dengan rasa menyegarkan dan harga yang bersahabat. Temukan minuman favoritmu di Pertama-X!</p>
+          <div class="hero-actions"><a href="#products" class="btn btn-dark">Lihat Menu ↓</a><a href="#order" class="btn btn-primary">Pesan Sekarang ↗</a></div>
+          <div class="hero-note"><span class="note-icon">🌿</span><span>Teman santai, teman cerita, teman setiap hari.</span></div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="assets/Creamy%20Milk%20Tea.webp" alt="Creamy Milk Tea Pertama-X">
+          <div class="floating-tag">Your daily refreshment<small>Dibuat untuk menemani harimu</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <div><span class="section-kicker" style="color:#f2c16f">Kenalan dengan kami</span><div class="big" style="margin-top:15px">Pertama-X</div><p>Tea n Coffee — minuman favorit, momen yang lebih berkesan.</p></div>
+          <div style="font-weight:800;color:#f2c16f;letter-spacing:1px">SIP • RELAX • REPEAT</div>
+        </div>
+        <div class="about-copy">
+          <span class="section-kicker">Tentang Kami</span>
+          <h2>Rasa nikmat, harga bersahabat.</h2>
+          <p><strong>Pertama-X Tea n Coffee</strong> menjual berbagai varian teh, kopi, serta minuman kekinian dengan pilihan rasa yang menarik dan harga terjangkau.</p>
+          <p>Kami ingin menjadi pilihan untuk menemani waktu istirahat, perjalanan, dan momen santai kamu setiap hari.</p>
+          <div class="values">
+            <div class="value"><span>🍃</span>Varian rasa</div>
+            <div class="value"><span>💛</span>Harga terjangkau</div>
+            <div class="value"><span>🧊</span>Segar setiap saat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Menu favorit</span><h2>Choose your refreshment.</h2><p>Pilih rasa yang kamu suka, lalu pesan langsung lewat WhatsApp.</p></div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image"><img src="assets/Creamy%20Milk%20Tea.webp" alt="Creamy Milk Tea" loading="lazy"></div>
+            <div class="product-info"><h3>Creamy Milk Tea</h3><p>Teh susu creamy dengan rasa lembut untuk teman santai.</p><div class="product-bottom"><span class="price">Rp 10.000</span><button class="order-small" data-product="Creamy Milk Tea">Pesan +</button></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><img src="assets/Jasmine%20Tea.webp" alt="Jasmine Tea" loading="lazy"></div>
+            <div class="product-info"><h3>Jasmine Tea</h3><p>Teh melati dengan aroma harum dan rasa menyegarkan.</p><div class="product-bottom"><span class="price">Rp 6.000</span><button class="order-small" data-product="Jasmine Tea">Pesan +</button></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><img src="assets/Ice%20Black%20tea.webp" alt="Ice Black Tea" loading="lazy"></div>
+            <div class="product-info"><h3>Ice Black Tea</h3><p>Teh hitam dingin dengan karakter rasa teh yang khas.</p><div class="product-bottom"><span class="price">Rp 6.000</span><button class="order-small" data-product="Ice Black Tea">Pesan +</button></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><img src="assets/Lychee%20tea.webp" alt="Lychee Tea" loading="lazy"></div>
+            <div class="product-info"><h3>Lychee Tea</h3><p>Perpaduan teh segar dengan sentuhan rasa leci.</p><div class="product-bottom"><span class="price">Rp 8.000</span><button class="order-small" data-product="Lychee Tea">Pesan +</button></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><img src="assets/lemon%20tea.webp" alt="Lemon Tea" loading="lazy"></div>
+            <div class="product-info"><h3>Lemon Tea</h3><p>Teh dengan sentuhan lemon yang segar dan citrus.</p><div class="product-bottom"><span class="price">Rp 8.000</span><button class="order-small" data-product="Lemon Tea">Pesan +</button></div></div>
+          </article>
+          <article class="product-card" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:#fffaf0">
+            <div><div style="font-size:3rem">☕</div><h3 style="color:var(--green);font-size:1.3rem;margin:12px 0">Punya rasa favorit?</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:18px">Hubungi kami untuk menanyakan varian teh dan kopi lainnya.</p><a class="btn btn-dark" href="#order">Tanya Menu ↗</a></div>
+          </article>
+        </div>
+        <p class="menu-note">Catatan: harga di atas adalah contoh sementara karena daftar harga resmi belum disertakan. Silakan sesuaikan dengan harga asli sebelum website dipublikasikan.</p>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker" style="color:#f2c16f">Order now</span><h2>Pesan minuman favoritmu.</h2><p>Isi detail pesanan, lalu lanjutkan melalui WhatsApp kami.</p></div>
+        <div class="order-grid">
+          <div class="order-info">
+            <h3>Segar tinggal pesan.</h3><p>Pesanan akan disiapkan setelah detailnya dikonfirmasi melalui WhatsApp.</p>
+            <div class="contact-line"><span>📍</span><div><strong>Lokasi</strong><br>SPBU 34-15129 Benteng Betawi,<br>Tanah Tinggi, Tangerang</div></div>
+            <div class="contact-line"><span>📱</span><div><strong>WhatsApp</strong><br>0896-2166-2747</div></div>
+            <div class="contact-line"><span>🕒</span><div><strong>Jam operasional</strong><br>Silakan tanyakan jam buka melalui WhatsApp.</div></div>
+          </div>
+          <form class="order-form" id="orderForm">
+            <h3>Form pemesanan</h3><p>Lengkapi form ini agar pesanan lebih mudah diproses.</p>
+            <div class="form-grid">
+              <div class="field"><label for="customerName">Nama pemesan</label><input id="customerName" name="customerName" placeholder="Nama kamu" required></div>
+              <div class="field"><label for="customerPhone">Nomor HP (opsional)</label><input id="customerPhone" name="customerPhone" type="tel" placeholder="08xxxxxxxxxx"></div>
+              <div class="field full"><label for="product">Pilih produk</label><select id="product" name="product" required><option value="">-- Pilih minuman --</option><option>Creamy Milk Tea</option><option>Jasmine Tea</option><option>Ice Black Tea</option><option>Lychee Tea</option><option>Lemon Tea</option><option>Menu lainnya (tanyakan via WhatsApp)</option></select></div>
+              <div class="field"><label for="quantity">Jumlah</label><input id="quantity" name="quantity" type="number" min="1" max="100" value="1" required></div>
+              <div class="field"><label for="pickup">Pengambilan</label><select id="pickup" name="pickup"><option>Ambil di lokasi</option><option>Tanyakan opsi pengantaran</option></select></div>
+              <div class="field full"><label for="notes">Catatan pesanan (opsional)</label><textarea id="notes" name="notes" placeholder="Contoh: sedikit es, gula normal, dll."></textarea></div>
+            </div>
+            <button class="btn btn-primary form-submit" type="submit">Lanjutkan ke WhatsApp ↗</button>
+            <div class="fineprint">Pesanan belum dikirim sampai kamu menekan tombol kirim di WhatsApp.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Temukan kami</span><h2>Mampir dan segarkan harimu.</h2><p>Kunjungi lokasi Pertama-X Tea n Coffee atau hubungi kami sebelum datang.</p></div>
+        <div class="location-grid">
+          <div class="location-box"><h3>📍 Pertama-X Tea n Coffee</h3><p>SPBU 34-15129 Benteng Betawi, Tanah Tinggi, Tangerang.</p><p><strong>WhatsApp:</strong> 0896-2166-2747</p><a class="btn btn-dark" style="margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=SPBU+34-15129+Benteng+Betawi+Tanah+Tinggi+Tangerang" target="_blank" rel="noopener">Buka Google Maps ↗</a></div>
+          <div class="map-placeholder"><div class="pin">📌</div><h3 style="color:var(--green);margin:8px 0">SPBU 34-15129 Benteng Betawi</h3><p style="color:var(--muted)">Tanah Tinggi, Tangerang</p><p style="font-size:.8rem;color:var(--muted);margin-top:8px">Klik tombol untuk melihat petunjuk lokasi di Google Maps.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">Pertama-X Tea n Coffee ☕</div><p>Rasa nikmat, harga bersahabat.</p></div>
+      <p>© <span id="year"></span> Pertama-X Tea n Coffee. All rights reserved.</p>
+      <div class="social"><a href="https://wa.me/6289621662747" target="_blank" rel="noopener">WhatsApp ↗</a><a href="#home">Kembali ke atas ↑</a></div>
+    </div>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/6289621662747?text=Halo%20Pertama-X%2C%20saya%20ingin%20bertanya%20tentang%20menu." target="_blank" rel="noopener" aria-label="Chat WhatsApp">☏ Chat WhatsApp</a>
+
+  <script>
+    const phoneNumber = "6289621662747";
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+    document.querySelectorAll("[data-product]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("product").value = button.dataset.product;
+        document.getElementById("order").scrollIntoView({behavior:"smooth"});
+        document.getElementById("customerName").focus({preventScroll:true});
+      });
+    });
+    document.getElementById("orderForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const product = document.getElementById("product").value;
+      const quantity = document.getElementById("quantity").value;
+      const pickup = document.getElementById("pickup").value;
+      const notes = document.getElementById("notes").value.trim();
+      if (!name || !product || Number(quantity) < 1) return;
+      const message = [
+        "Halo Pertama-X Tea n Coffee! Saya ingin memesan:",
+        "",
+        "Nama: " + name,
+        customerPhone ? "Nomor HP: " + customerPhone : "",
+        "Produk: " + product,
+        "Jumlah: " + quantity,
+        "Pengambilan: " + pickup,
+        notes ? "Catatan: " + notes : "",
+        "",
+        "Mohon konfirmasi ketersediaan dan total harganya. Terima kasih!"
+      ].filter(Boolean).join("\n");
+      window.open("https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
